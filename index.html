@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buy Your Own Samosa</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand" id="home-link" role="button" tabindex="0" aria-label="Go to home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f6c46b" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points="32,6 58,54 6,54"
+              fill="url(#g1)"
+              stroke="#8a4b08"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M32 6 L32 54"
+              stroke="#8a4b08"
+              stroke-width="1.5"
+              stroke-dasharray="3 4"
+              opacity="0.6"
+            />
+          </svg>
+        </div>
+        <div>
+          <h1>Buy Your Own Samosa</h1>
+          <p class="tagline">Hot. Crispy. Delivered to your cart.</p>
+        </div>
+      </div>
+      <button id="cart-toggle" class="cart-toggle" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Cart</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- View: Menu -->
+      <section id="view-menu" class="view active">
+        <div class="hero">
+          <h2>Freshly fried. Just for you.</h2>
+          <p>Choose your perfect samosa combo below.</p>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- View: Checkout -->
+      <section id="view-checkout" class="view">
+        <button class="back-btn" data-back="menu">&larr; Back to menu</button>
+        <h2>Checkout</h2>
+        <div class="checkout-grid">
+          <form id="checkout-form" class="card">
+            <h3>Your details</h3>
+            <label>
+              Full name
+              <input type="text" name="name" required placeholder="e.g. Aarav Sharma" />
+            </label>
+            <label>
+              Phone number
+              <input
+                type="tel"
+                name="phone"
+                required
+                pattern="[0-9]{10}"
+                placeholder="10-digit mobile number"
+              />
+            </label>
+            <label>
+              Delivery address
+              <textarea
+                name="address"
+                required
+                rows="3"
+                placeholder="Flat / Street / Area / City"
+              ></textarea>
+            </label>
+            <button type="submit" class="btn-primary">Proceed to Payment</button>
+          </form>
+
+          <aside class="card order-summary">
+            <h3>Order Summary</h3>
+            <ul id="summary-list"></ul>
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="summary-total">&#8377;0</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- View: Payment -->
+      <section id="view-payment" class="view">
+        <button class="back-btn" data-back="checkout">&larr; Back</button>
+        <h2>Scan &amp; Pay</h2>
+        <p class="pay-sub">
+          Scan the QR with any UPI app (GPay, PhonePe, Paytm) to complete your
+          order.
+        </p>
+
+        <div class="pay-card">
+          <div class="pay-amount">
+            <span>Amount</span>
+            <strong id="pay-amount">&#8377;0</strong>
+          </div>
+          <div class="qr-wrap">
+            <canvas id="qr-canvas"></canvas>
+          </div>
+          <div class="upi-line">
+            UPI ID: <code id="upi-id">samosa@upi</code>
+          </div>
+          <div class="order-id-line">
+            Order ID: <code id="order-id">—</code>
+          </div>
+          <button id="paid-btn" class="btn-primary">I have paid</button>
+        </div>
+      </section>
+
+      <!-- View: Success -->
+      <section id="view-success" class="view">
+        <div class="success-card">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2>Order placed!</h2>
+          <p>Your samosas are on their way. Keep the chutney ready.</p>
+          <div class="receipt" id="receipt"></div>
+          <button id="new-order-btn" class="btn-primary">Place another order</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cart Drawer -->
+    <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button id="cart-close" class="icon-btn" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cart-total">&#8377;0</strong>
+        </div>
+        <button id="checkout-btn" class="btn-primary" disabled>Checkout</button>
+      </div>
+    </aside>
+    <div id="cart-backdrop" class="backdrop"></div>
+
+    <footer class="site-footer">
+      <p>&copy; Buy Your Own Samosa &middot; Made with love and ghee.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
